@@ -1,0 +1,18 @@
+[package]
+name = "advanced-insta-dm-viewer"
+version = "0.1.0"
+description = "A local-first desktop archive for Instagram Direct Message exports."
+authors = ["Siddhant Krishna"]
+edition = "2021"
+rust-version = "1.94"
+
+[lib]
+name = "advanced_insta_dm_viewer_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2" }
+
+[dependencies]
+tauri = { version = "2" }
+tauri-plugin-sql = { version = "2.7.0", features = ["sqlite"] }

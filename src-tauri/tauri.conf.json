@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Advanced Instagram DM Archive",
+  "version": "0.1.0",
+  "identifier": "com.siddhantkrishna.instagramdmarchive",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [{
+      "label": "main",
+      "title": "Advanced Instagram DM Archive",
+      "width": 1440,
+      "height": 920,
+      "minWidth": 980,
+      "minHeight": 680,
+      "center": true,
+      "resizable": true
+    }],
+    "security": { "capabilities": ["default"] }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Productivity",
+    "shortDescription": "A private, local-first Instagram DM archive",
+    "longDescription": "Import, organize and explore Instagram Direct Message exports locally on your device."
+  },
+  "plugins": { "sql": { "preload": ["sqlite:instagram_archive.db"] } }
+}

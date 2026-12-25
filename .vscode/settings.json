@@ -1,0 +1,6 @@
+{
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": { "source.organizeImports": "explicit" },
+  "files.eol": "\n",
+  "typescript.preferences.importModuleSpecifier": "non-relative"
+}
