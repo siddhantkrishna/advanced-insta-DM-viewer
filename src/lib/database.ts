@@ -19,7 +19,7 @@ export async function inspectDatabase(): Promise<DatabaseStatus> {
   if (!isTauri()) return { mode: "browser", message: "Browser preview — launch the desktop app for local SQLite." };
   try {
     const database = await getDatabase();
-    const rows = await database.select<Array<{ count: number }>>("SELECT COUNT(*) AS count FROM archives");
+    const rows = await database.select<{ count: number }>("SELECT COUNT(*) AS count FROM archives");
     return { mode: "connected", message: "Local SQLite database connected", archiveCount: rows[0]?.count ?? 0 };
   } catch (error) {
     return { mode: "error", message: error instanceof Error ? error.message : "Unable to connect to the local database." };
